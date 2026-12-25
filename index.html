@@ -5,7 +5,7 @@
 <title>Junha & Jinah Wedding Party</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="2027년 1월 23일 토요일 오후 5시, 문래오층">
-<meta property="og:image" content="https://sigimogi1234.github.io/wedding-party/og4.png">
+<meta property="og:image" content="https://sigimogi1234.github.io/wedding-party/og5.png">
 <meta property="og:title" content="Junha &amp; Jinah Wedding Party">
 <meta property="og:description" content="2027년 1월 23일 토요일 오후 5시, 문래오층">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -186,6 +186,14 @@ input[type=text]{width:100%;margin-top:7px;font:500 17px/1.4 Figtree,'Pretendard
 <text class="tint" x="61" y="99" text-anchor="middle">복</text></svg><span class="pen">아 참! 미리 새해 복 많이 받으시고<br>감기 조심하세요.</span></button></footer>
 
 <style>
+#bgm{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;background:#fff;border:1.5px solid #25221e;border-radius:28px;height:54px;padding:0 18px 0 9px;gap:4px;font-size:15px;box-shadow:0 4px 14px #25221e1f;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+#bgm img{width:36px;height:36px}#bgm span{overflow:hidden;max-width:180px;transition:max-width .35s,opacity .25s}#bgm.min{padding:0 8px}#bgm.min span{max-width:0;opacity:0}
+#bgm[aria-pressed=true]{background:#ffe0d1}#bgm[aria-pressed=true] img{animation:beat .5s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:translateY(0) rotate(-7deg) scale(1.08,.95)}50%{transform:translateY(-4px) rotate(7deg)}}
+</style>
+<button id="bgm" type="button" aria-pressed="false" aria-label="음악 켜기"><img src="music.svg" alt="" width="36" height="36"><span>음악 켜기</span></button>
+
+<style>
 #seats{margin-bottom:22px}#cnt{font-weight:600;font-size:18.5px}#cnt b{color:#d93f2d;font:400 34px/1 'Instrument Serif',serif;padding:0 2px}
 #cups{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:6px 2px;margin-top:12px;max-width:400px}#cups svg{width:100%;max-width:26px;height:auto;overflow:visible}#cups path{fill:none;stroke:#25221e;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#cups .w{fill:#e2604f;stroke:none;opacity:0;transition:opacity .5s}#cups .in .w{opacity:1}#cups svg:not(.in){opacity:.38}
 .opt{color:var(--muted);font-weight:500}textarea{display:block;width:100%;margin-top:7px;font:500 17px/1.5 Figtree,'Pretendard Variable',sans-serif;color:var(--ink);background:var(--idle);border:1px solid #d8d7d6;border-radius:8px;padding:12px 14px;resize:vertical}
@@ -254,7 +262,7 @@ await clink();const l=left--;['ga','gb'].forEach(k=>level(k,at(l),l>1?at(l-1):DR
 if(l>1){tell(cheer());await nap(620)}else{tell(empty());await nap(1250);$('note').style.opacity=0;await nap(200);await pour();tell('잔을 눌러 보세요')}busy=false};
 if(!calm.matches)start();
 
-const plan=[['5:00','drink','입장, Welcome Drink'],['5:30','dinner','청첩장 전달 & Dinner Time'],['6:00','mic','레크리에이션 & 각종 이벤트'],['8:30','gift','Lucky Draw'],['9:00','camera','단체사진'],['9:30','candle','Last Drink, 배웅']];
+const plan=[['5:00','drink','입장, Welcome Drink'],['5:30','dinner','청첩장 전달 & Dinner Time'],['6:00','mic','레크레이션 & 각종 이벤트'],['7:30','music','자유롭게 식사 & 자유시간'],['8:30','gift','Lucky Draw'],['9:00','camera','단체사진'],['9:30','candle','Last Drink, 배웅']];
 $('todo').innerHTML=plan.map(p=>`<li><span><time>오후 ${p[0]}</time><h3>${p[2]}</h3></span><img src="${p[1]}.svg" alt="" width="52" height="52"></li>`).join('');
 
 const rows=[...$('todo').children];let wait=0;
@@ -301,6 +309,17 @@ $('cups').innerHTML=Array.from({length:30},()=>'<svg viewBox="0 0 24 38"><path c
 let near=false;const seats=async()=>{if(!live)return;try{const r=await call('count');if(!(r.seats>0))return;const n=Math.min(r.taken,r.seats),b=el('b',n);
 $('cnt').replaceChildren(`${r.seats}명 중 `,b,n<r.seats?`명 참석, ${r.seats-n}자리 남았어요`:'명, 자리가 모두 찼어요');[...$('cups').children].forEach((x,i)=>x.classList.toggle('in',i<n));$('seats').hidden=false}catch{}};
 if(live){seats();new IntersectionObserver(e=>{near=e[0].isIntersecting;if(near)seats()}).observe($('rsvp'));setInterval(()=>near&&!document.hidden&&seats(),15000)}else{$('cnt').textContent='실제 주소에서는 여기에 지금까지 찬 인원이 보여요';$('seats').hidden=false}
+
+// 음악: 직접 만든 48초 곡. 누를 때만 내려받아 틀고, 화면을 벗어나면 멈춘다.
+let ac,vol,tune,on=false;const bgm=$('bgm'),word=t=>{bgm.querySelector('span').textContent=t;bgm.setAttribute('aria-label',t)};
+bgm.onclick=async()=>{on=!on;bgm.setAttribute('aria-pressed',on);buzz(12);
+if(!on){word('음악 켜기');if(ac&&vol){vol.gain.setTargetAtTime(0,ac.currentTime,.08);setTimeout(()=>on||ac.suspend(),350)}return}
+word('음악 끄기');const b=bgm.getBoundingClientRect();pop(b.left+27,b.top+8,9,90);
+try{ac||=new(self.AudioContext||self.webkitAudioContext)();ac.resume();
+if(!tune){tune=fetch('party.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(d=>new Promise((y,n)=>ac.decodeAudioData(d,y,n))).then(d=>{const s=ac.createBufferSource();vol=ac.createGain();vol.gain.value=0;s.buffer=d;s.loop=true;s.loopStart=.3;s.loopEnd=48.3;s.connect(vol).connect(ac.destination);s.start()})}
+await tune;if(on)vol.gain.setTargetAtTime(.75,ac.currentTime,.12)}catch{tune=null;on=false;bgm.setAttribute('aria-pressed',false);bgm.classList.remove('min');word('음악을 불러오지 못했어요')}};
+document.addEventListener('visibilitychange',()=>{if(ac&&on)document.hidden?ac.suspend():ac.resume()});
+addEventListener('scroll',()=>bgm.classList.toggle('min',scrollY>260),{passive:true});
 
 // 관리자: 왼쪽 위 이름을 2초 안에 5번 누르기
 let taps=[];const box=$('adb');
