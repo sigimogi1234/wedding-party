@@ -101,19 +101,16 @@ input[type=text]{width:100%;margin-top:7px;font:500 17px/1.4 Figtree,'Pretendard
 <label for="nm">성함<input type="text" id="nm" name="nm" autocomplete="name" maxlength="30" required></label>
 <fieldset><legend>1월 23일 파티 참석 여부</legend><div id="ans">
 <label><input type="radio" name="go" value="참석" id="g1" required>참석</label><label><input type="radio" name="go" value="불참" id="g3">불참</label></div></fieldset>
-<div id="more" hidden><button id="add" type="button">+ 추가 인원</button>
-<div id="step" hidden><label for="ex">추가 인원</label><button id="dn" type="button" aria-label="한 명 줄이기">−</button><input type="number" id="ex" value="0" min="0" max="10" readonly><button id="up" type="button" aria-label="한 명 늘리기">+</button></div></div>
+<fieldset id="more" hidden><legend>동반자</legend><div id="withs"></div><button id="add" type="button">+ 동반자 추가</button></fieldset>
 <button class="cta" type="submit" id="send">답장 보내기</button>
 <p id="res" class="mut" role="status"></p>
 </form>
 </div></section>
 
 <style>
-#more>button{width:100%;min-height:52px;background:var(--idle);border-radius:12px}
-#step{display:grid;grid-template-columns:1fr 48px 44px 48px;align-items:center;gap:4px}#step[hidden]{display:none}
-#step button{font-size:22px;min-height:48px;padding:0;border-radius:50%}
-#ex{border:0;background:none;width:100%;text-align:center;font:600 20px Figtree,sans-serif;color:var(--ink);padding:0;appearance:textfield}
-#ex::-webkit-inner-spin-button{appearance:none}#res:empty{display:none}#send:disabled{opacity:.6}
+#more>button{width:100%;min-height:52px;margin-top:8px;background:var(--idle);border-radius:12px}
+#withs div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-top:8px}#withs input{margin:0}#withs button{padding:0;min-height:50px;font-size:20px}
+#res:empty{display:none}#send:disabled{opacity:.6}
 dialog{border:0;border-radius:15px;padding:26px 24px;width:min(100% - 32px,440px);max-height:84dvh;color:var(--ink);background:#fff}dialog::backdrop{background:#25221e80}
 #ad form{border:0;padding:0;margin-top:16px}#ad ul{list-style:none;margin:16px 0 0;padding:0}#ad li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}#ad li span:first-child{overflow-wrap:anywhere}#ad li span:last-child{flex:none;color:var(--muted)}
 #ad input{width:100%;font:500 17px Figtree,sans-serif;min-height:50px;padding:10px 14px;border:1px solid #d8d7d6;border-radius:8px;background:var(--idle);color:var(--ink)}
@@ -137,23 +134,25 @@ $('gb').animate([{transform:'none'},{transform:'translate(5%,-1%) rotate(5deg)',
 const plan=[['5:00','drink','입장, Welcome Drink'],['5:30','envelope','청첩장 전달과 건배'],['6:00','dinner','Dinner'],['7:00','mic','레크리에이션 & 각종 이벤트'],['8:20','gift','Lucky Draw'],['9:00','camera','단체사진'],['9:30','candle','Last Drink, 배웅']];
 $('todo').innerHTML=plan.map(p=>`<li><span><time>오후 ${p[0]}</time><h3>${p[2]}</h3></span><img src="${p[1]}.svg" alt="" width="52" height="52"></li>`).join('');
 
-const f=$('f'),ex=$('ex');let id='';try{id=localStorage.getItem('rsvp-id')||''}catch{}
+const f=$('f');let id='';try{id=localStorage.getItem('rsvp-id')||''}catch{}
 if(!id){id='r'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('rsvp-id',id)}catch{}}
-const show=()=>{$('more').hidden=f.elements.go.value!=='참석';$('step').hidden=+ex.value<1;$('add').hidden=+ex.value>0};
-const bump=d=>{ex.value=Math.max(0,Math.min(10,+ex.value+d));ex.dispatchEvent(new Event('input',{bubbles:true}))};
-f.oninput=()=>{show();$('res').textContent=''};$('add').onclick=$('up').onclick=()=>bump(1);$('dn').onclick=()=>bump(-1);show();
+const names=()=>[...$('withs').querySelectorAll('input')];
+const show=()=>{const y=f.elements.go.value==='참석';$('more').hidden=!y;$('more').disabled=!y;$('add').hidden=names().length>9};
+const join=()=>{const d=document.createElement('div'),i=document.createElement('input'),x=document.createElement('button');i.type='text';i.required=true;i.maxLength=30;i.placeholder='동반자 성함';i.setAttribute('aria-label','동반자 성함');i.autocomplete='off';
+x.type='button';x.textContent='×';x.setAttribute('aria-label','이 동반자 빼기');x.onclick=()=>{d.remove();show();$('res').textContent='';$('add').focus()};d.append(i,x);$('withs').append(d);show();i.focus()};
+f.oninput=()=>{show();$('res').textContent=''};$('add').onclick=join;show();
 f.onsubmit=async e=>{e.preventDefault();const name=$('nm').value.trim(),go=f.elements.go.value;if(!name){$('nm').focus();return}
 if(!live){$('res').textContent='미리보기 화면이라 아직 전송되지 않아요.';return}
 $('send').disabled=true;$('res').textContent='보내는 중이에요';
-try{await call('reply',{id,name,go,extra:go==='참석'?+ex.value:0});$('res').textContent='잘 전달됐어요. 고맙습니다! 바뀌면 이 휴대폰에서 다시 보내 주세요.'}
+try{await call('reply',{id,name,go,withs:go==='참석'?names().map(i=>i.value.trim()).filter(Boolean):[]});$('res').textContent='잘 전달됐어요. 고맙습니다! 바뀌면 이 휴대폰에서 다시 보내 주세요.'}
 catch{$('res').textContent='전송되지 않았어요. 잠시 뒤에 다시 눌러 주세요.'}
 $('send').disabled=false};
 
 // 관리자: 왼쪽 위 이름을 2초 안에 5번 누르기
 let taps=[];const box=$('adb'),el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 const list=a=>{const y=a.filter(x=>x.go==='참석'),plus=y.reduce((n,x)=>n+x.extra,0),u=el('ul');
-a.forEach(x=>{const l=el('li');l.append(el('span',x.name),el('span',x.go+(x.extra?` +${x.extra}명`:'')));u.append(l)});
-box.replaceChildren(el('p',`총 ${y.length+plus}명 참석`),el('p',`답장 ${y.length}명, 추가 인원 ${plus}명, 불참 ${a.length-y.length}명`),u);box.firstChild.style.cssText='font-size:28px;font-weight:600;margin-top:10px';box.children[1].className='mut'};
+a.forEach(x=>{const l=el('li');l.append(el('span',x.name+(x.withs?`, 동반 ${x.withs}`:'')),el('span',x.go+(x.extra?` +${x.extra}명`:'')));u.append(l)});
+box.replaceChildren(el('p',`총 ${y.length+plus}명 참석`),el('p',`답장 ${y.length}명, 동반자 ${plus}명, 불참 ${a.length-y.length}명`),u);box.firstChild.style.cssText='font-size:28px;font-weight:600;margin-top:10px';box.children[1].className='mut'};
 const login=()=>{if(!live){box.replaceChildren(el('p','미리보기 화면이에요. 구글 시트와 연결하면 여기에 명단이 보여요.'));return}
 const g=el('form'),i=el('input'),b=el('button','명단 보기'),m=el('p');i.type='password';i.placeholder='관리자 비밀번호';i.setAttribute('aria-label','관리자 비밀번호');i.autocomplete='off';m.setAttribute('role','status');g.append(i,b,m);
 g.onsubmit=async e=>{e.preventDefault();b.disabled=true;m.textContent='불러오는 중이에요';try{const r=await call('admin',i.value);if(r.error)m.textContent=r.error;else list(r.list)}catch{m.textContent='불러오지 못했어요. 다시 눌러 주세요.'}b.disabled=false};box.replaceChildren(g)};
