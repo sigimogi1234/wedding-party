@@ -5,7 +5,7 @@
 <title>Junha & Jinah Wedding Party</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="2027년 1월 23일 토요일 오후 5시, 문래오층">
-<meta property="og:image" content="https://sigimogi1234.github.io/wedding-party/og.png">
+<meta property="og:image" content="https://sigimogi1234.github.io/wedding-party/og2.png">
 <meta property="og:title" content="Junha &amp; Jinah Wedding Party">
 <meta property="og:description" content="2027년 1월 23일 토요일 오후 5시, 문래오층">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -37,20 +37,42 @@ button,.btn{font:600 16px/1.3 Figtree,'Pretendard Variable',Pretendard,sans-seri
 nav{position:sticky;top:0;z-index:5;background:#fefdfcf2;display:flex;align-items:center;justify-content:space-between;padding:12px max(24px,calc(50vw - 500px));font-weight:600;font-size:18px}
 #logo{background:none;padding:0;font-size:18px;border-radius:4px}
 nav .btn{background:#d93f2d;color:#fff;font-size:15.5px;min-height:44px}
-#hero{padding-top:44px;text-align:center;display:flex;flex-direction:column;align-items:center}
-#hero h1{font-size:clamp(44px,12.4vw,76px);line-height:1.08;letter-spacing:-.03em}
-#hero .lead{margin:18px auto 30px}
-#toast{position:relative;background:none;padding:0;border-radius:15px;display:block;width:min(100%,640px);margin-top:48px}
-#toast img{width:100%}#toast img+img{position:absolute;inset:0}
-#note{color:#c9372a;margin-top:10px;transform:rotate(-2deg)}
+#hero{padding-top:20px;padding-bottom:56px;text-align:center;display:flex;flex-direction:column;align-items:center}
+#hero h1{font-size:clamp(44px,12.4vw,76px);line-height:1.06;letter-spacing:-.03em}
+#hero .lead{margin:16px auto 24px}
+#toast{position:relative;background:none;padding:0;border-radius:15px;display:block;width:min(100%,430px);margin-top:14px}
+#scene{display:block;width:100%;height:auto;overflow:visible}
+#scene .mv{transform-box:view-box;transform-origin:0 0}
+.ln,.wine-ln{fill:none;stroke:var(--ink);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}.ln.thin{stroke-width:1.5;opacity:.75}.ln.red{stroke:#d93f2d;stroke-width:2}
+.wine{fill:#e2604f}.wine-ln{stroke:#e2604f;stroke-width:3.6;opacity:0}
+.draw #scene{visibility:hidden}
+#note{color:#c9372a;position:absolute;left:6%;top:3%;width:58%;transform:rotate(-4deg);pointer-events:none}
 </style>
 <nav><button id="logo" type="button">Junha & Jinah</button><a class="btn" href="#rsvp">참석 답장</a></nav>
+<script>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.add('draw')</script>
 <header id="hero" class="band">
 <h1>Junha & Jinah<br>Wedding Party</h1>
+<button id="toast" type="button" aria-label="잔 부딪히기"><svg id="scene" viewBox="22 58 316 244" aria-hidden="true">
+<defs><clipPath id="bowl"><path d="M-33 0C-39 33-30 63.500 0 68.500C30 63.500 39 33 33 0Z"/></clipPath></defs>
+<path class="ln" pathLength="1" d="M30 296C92 293 150 297.500 210 295C258 293 296 297 332 294.500"/>
+<g transform="translate(94 150)"><g id="ga" class="mv">
+<g clip-path="url(#bowl)"><path id="wga" class="mv wine" d="M-90 0q15-5 30 0t30 0t30 0t30 0t30 0t30 0V84H-90Z" style="transform:translateY(27px)"/></g>
+<path class="ln" pathLength="1" d="M-34 .5C-22-6 24-6.5 34 0C23 6.5-21 7-34 .5C-41 33-31 65 0 70C31 65 41 33 34 0"/>
+<path class="ln" pathLength="1" d="M0 70C-2.5 95 1.5 116-.5 137C-12 138-24 140-27 143C-12 147 14 147 27 142.500C22 139 11 138-.5 137"/>
+<path class="ln thin" pathLength="1" d="M-25 18C-26 32-23 44-16 53"/></g></g><g transform="translate(190 150)"><g id="gb" class="mv">
+<g clip-path="url(#bowl)"><path id="wgb" class="mv wine" d="M-90 0q15-5 30 0t30 0t30 0t30 0t30 0t30 0V84H-90Z" style="transform:translateY(27px)"/></g>
+<path class="ln" pathLength="1" d="M-34 .5C-22-6 24-6.5 34 0C23 6.5-21 7-34 .5C-41 33-31 65 0 70C31 65 41 33 34 0"/>
+<path class="ln" pathLength="1" d="M0 70C-2.5 95 1.5 116-.5 137C-12 138-24 140-27 143C-12 147 14 147 27 142.500C22 139 11 138-.5 137"/>
+<path class="ln thin" pathLength="1" d="M-25 18C-26 32-23 44-16 53"/></g></g>
+<path id="flow" class="wine-ln" pathLength="1" d="M0 0C-1.500 24 1 46 0 78"/>
+<g id="bot" class="mv" style="transform:translate(290px,114px)">
+<path class="tint" fill="#cfe0c8" d="M-5 4L-4 52C-5 66-19 70-19 88V176C-19 181-16 182-12 182H17C22 182 26 181 26 175V88C26 70 11 66 11 52L11 4Z"/>
+<path class="tint" fill="#fffaf2" d="M-22 104C-8 105.500 8 105.500 23 104V148C8 149.500-8 149.500-22 148Z"/>
+<path class="ln" pathLength="1" d="M-8 0C-3-1.500 4-1.500 8.500 0L8 8C3 9.500-3 9.500-7.500 8ZM-7 9C-6 24-7 38-7 52C-8 66-23 70-23 87C-22 116-24 146-23 174C-23 179-20 181-15 181C-5 182 8 182 16 181C21 181 23 179 23 174C24 146 22 116 23 87C23 70 8 66 7 52C7 38 6 24 7 9"/>
+<path class="ln thin" pathLength="1" d="M-22 104C-8 105.500 8 105.500 23 104M-22 148C-8 149.500 8 149.500 23 148"/>
+<path class="ln red" pathLength="1" d="M0 136C-13 127-10 116-1 120.500C9 115 12 127 0 136Z"/></g></svg><span class="pen" id="note" aria-live="polite">잔을 눌러 보세요</span></button>
 <p class="lead">결혼을 앞두고 소중한 분들을 모십니다. 청첩장을 직접 전해 드리고, 함께 저녁을 나누고 싶어요.</p>
 <a class="btn cta" href="#rsvp">참석 여부 알려주기</a>
-<button id="toast" type="button" aria-label="잔 부딪히기"><img src="hero.svg" alt="" width="640" height="436"><img id="ga" src="ga.svg" alt="" width="640" height="436"><img id="gb" src="gb.svg" alt="" width="640" height="436"></button>
-<p class="pen" id="note" aria-live="polite">잔을 눌러 보세요, Cheers!</p>
 </header>
 
 <style>
@@ -138,12 +160,26 @@ const pop=(x,y,k=14,far=130)=>{if(calm.matches)return;for(let i=0;i<k;i++){const
 const a=-Math.PI*(.08+.84*(i+Math.random()*.7)/k),d=far*(.55+Math.random()*.6),X=x-11,Y=y-11,dx=Math.cos(a)*d,dy=Math.sin(a)*d,t=Math.random()*200-100;
 s.animate([{transform:`translate(${X}px,${Y}px) scale(.2)`,opacity:1},{transform:`translate(${X+dx}px,${Y+dy}px) rotate(${t}deg) scale(1.1)`,opacity:1,offset:.45,easing:'cubic-bezier(.4,0,.8,.6)'},{transform:`translate(${X+dx*1.25}px,${Y+dy+far*.75}px) rotate(${t*2}deg) scale(.9)`,opacity:0}],{duration:1150+Math.random()*350,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove()}};
 const buzz=v=>{try{navigator.vibrate?.(v)}catch{}};
-let n=0;const says=['Cheers!','한 잔 더, Cheers!','나머지는 1월 23일에 함께해요'];
-const clink=()=>{if(calm.matches)return;const b=$('toast').getBoundingClientRect();setTimeout(()=>{buzz(18);pop(b.left+b.width*.515,b.top+b.height*.36,14,Math.min(150,b.width*.36))},400);const o={duration:620,easing:'cubic-bezier(.5,0,.3,1)'};
-$('ga').animate([{transform:'none'},{transform:'translate(-5%,-1%) rotate(-5deg)',offset:.45},{transform:'translate(1.4%,0) rotate(1deg)',offset:.75},{transform:'none'}],o);
-$('gb').animate([{transform:'none'},{transform:'translate(5%,-1%) rotate(5deg)',offset:.45},{transform:'translate(-1.4%,0) rotate(-1deg)',offset:.75},{transform:'none'}],o)};
-$('toast').onclick=()=>{$('note').textContent=says[Math.min(n++,2)];clink()};
-setTimeout(()=>scrollY<200&&!n&&clink(),900);
+// 첫 화면: 선이 그려지고, 와인이 두 잔에 따라지고, 잔이 부딪힌다. 누를 때마다 한 모금씩 줄고 비면 다시 채운다.
+const FULL=27,DRY=80,REST='translate(290px,114px) rotate(0deg)';let left=3,busy=false;
+const nap=t=>new Promise(r=>setTimeout(r,t)),go=(e,k,t,o={})=>e.animate(k,{duration:t,easing:'ease-in-out',fill:'both',...o});
+const at=l=>FULL+(3-l)*15,level=(k,from,to,t)=>go($('w'+k),[{transform:`translate(0,${from}px)`},{transform:`translate(28px,${(from+to)/2}px)`,offset:.5},{transform:`translate(0,${to}px)`}],t,{easing:'cubic-bezier(.3,.2,.4,1)'});
+const clink=async()=>{const o={easing:'cubic-bezier(.5,0,.3,1)',fill:'none'};
+[['ga',1],['gb',-1]].forEach(([k,s])=>go($(k),[{transform:'none'},{transform:`translate(${-6*s}px,0) rotate(${-2*s}deg)`,offset:.28},{transform:`translate(${-4*s+0}px,0) rotate(${7.200*s}deg)`,offset:.5},{transform:`translate(${-3*s}px,0) rotate(${4*s}deg)`,offset:.68},{transform:'none'}],820,o));
+await nap(410);buzz(18);const b=$('scene').getBoundingClientRect(),u=b.width/316;pop(b.left+(142-22)*u,b.top+(150-58)*u,9,84*u);await nap(420)};
+const pour=async()=>{const b=$('bot'),f=$('flow');let was=REST;for(const[k,x,r]of[['ga',94,104],['gb',190,112]]){const to=`translate(${x+5}px,124px) rotate(-${r}deg)`;
+go(b,[{transform:was},{transform:to}],was===REST?720:480);await nap(was===REST?640:420);
+f.setAttribute('transform',`translate(${x+1} 128)`);f.style.opacity=1;go(f,[{strokeDasharray:'1 2',strokeDashoffset:1},{strokeDasharray:'1 2',strokeDashoffset:0}],200);level(k,DRY,FULL,1000);await nap(820);
+go(b,[{transform:to},{transform:`translate(${x+7}px,118px) rotate(-${r-16}deg)`}],260);go(f,[{strokeDasharray:'1 2',strokeDashoffset:0},{strokeDasharray:'1 2',strokeDashoffset:-1.020}],220);await nap(240);f.style.opacity=0;was=`translate(${x+7}px,118px) rotate(-${r-16}deg)`}
+go(b,[{transform:was},{transform:REST}],640);left=3;await nap(560)};
+const start=async()=>{busy=true;const s=$('scene'),q=[...s.querySelectorAll('.ln')];['ga','gb'].forEach(k=>go($('w'+k),[{transform:`translate(0,${DRY}px)`},{transform:`translate(0,${DRY}px)`}],1));
+q.forEach((l,i)=>{const d=[0,180,640,980,360,820,1160,560,1240,1380][i],t=[700,620,520,240,620,520,240,950,340,360][i];go(l,[{strokeDasharray:'1 2',strokeDashoffset:1.010},{strokeDasharray:'1 2',strokeDashoffset:0}],t,{delay:d})});
+s.querySelectorAll('.tint').forEach(e=>go(e,[{opacity:0},{opacity:1}],420,{delay:1380}));$('note').style.opacity=0;document.documentElement.classList.remove('draw');
+await nap(1750);await pour();await clink();go($('note'),[{opacity:0},{opacity:1}],400);$('note').style.opacity=1;busy=false};
+$('toast').onclick=async()=>{if(calm.matches){$('note').textContent='Cheers!';return}if(busy)return;busy=true;
+if(left<1){$('note').textContent='한 잔 더 따라 드릴게요';await pour()}
+await clink();const l=left--;['ga','gb'].forEach(k=>level(k,at(l),l>1?at(l-1):DRY,560));$('note').textContent=l>1?'Cheers!':'다 마셨네요, 한 번 더!';await nap(560);busy=false};
+if(!calm.matches)start();
 
 const plan=[['5:00','drink','입장, Welcome Drink'],['5:30','envelope','청첩장 전달과 건배'],['6:00','dinner','Dinner'],['7:00','mic','레크리에이션 & 각종 이벤트'],['8:20','gift','Lucky Draw'],['9:00','camera','단체사진'],['9:30','candle','Last Drink, 배웅']];
 $('todo').innerHTML=plan.map(p=>`<li><span><time>오후 ${p[0]}</time><h3>${p[2]}</h3></span><img src="${p[1]}.svg" alt="" width="52" height="52"></li>`).join('');
