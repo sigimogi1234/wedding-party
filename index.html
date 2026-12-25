@@ -164,7 +164,7 @@ $('send').disabled=false};
 let taps=[];const box=$('adb');
 const list=a=>{const y=a.filter(x=>x.go==='참석'),plus=y.reduce((n,x)=>n+x.extra,0),u=el('ul');
 [...y,...a.filter(x=>x.go!=='참석')].forEach(x=>{const l=el('li');const w=el('div'),s=el('p',x.withs?`동반자 ${x.withs}`:'');w.append(el('strong',x.name));if(x.withs){s.className='mut';w.append(s)}l.append(w,el('span',x.go==='참석'?`${1+x.extra}명`:'불참'));u.append(l)});
-box.replaceChildren(el('p',`총 ${y.length+plus}명 참석`),el('p',`답장 ${y.length}명, 동반자 ${plus}명, 불참 ${a.length-y.length}명`),u);box.firstChild.style.cssText='font-size:28px;font-weight:600;margin-top:10px';box.children[1].className='mut'};
+box.replaceChildren(el('p',`총 ${y.length+plus}명 참석`),el('p',`참석 ${y.length}명, 동반자 ${plus}명, 불참 ${a.length-y.length}명`),u);box.firstChild.style.cssText='font-size:28px;font-weight:600;margin-top:10px';box.children[1].className='mut'};
 const login=()=>{if(!live){box.replaceChildren(el('p','미리보기 화면이에요. 구글 시트와 연결하면 여기에 명단이 보여요.'));return}
 const g=el('form'),i=el('input'),b=el('button','명단 보기'),m=el('p');i.type='password';i.placeholder='관리자 비밀번호';i.setAttribute('aria-label','관리자 비밀번호');i.autocomplete='off';m.setAttribute('role','status');g.append(i,b,m);
 g.onsubmit=async e=>{e.preventDefault();b.disabled=true;m.textContent='불러오는 중이에요';try{const r=await call('admin',i.value);if(r.error)m.textContent=r.error;else list(r.list)}catch{m.textContent='불러오지 못했어요. 다시 눌러 주세요.'}b.disabled=false};box.replaceChildren(g)};
