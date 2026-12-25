@@ -112,6 +112,10 @@ input[type=text]{width:100%;margin-top:7px;font:500 17px/1.4 Figtree,'Pretendard
 #more>button{width:100%;min-height:52px;margin-top:8px;background:var(--idle);border-radius:12px}
 #withs div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px;margin-top:8px}#withs input{margin:0}#withs button{padding:0;min-height:50px;font-size:20px}
 #mine{background:#fff;border:1px solid #f0e2d8;border-radius:15px;padding:28px 24px;outline:0}#mine h3{font-size:28px;line-height:1.3;margin-top:4px;overflow-wrap:anywhere}#mine ul,#ad ul ul{list-style:none;padding:0}#mine ul{margin:18px 0 0}#mine li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-weight:600}#mine li span:first-child{overflow-wrap:anywhere}#mine li span:last-child{flex:none;color:var(--muted);font-weight:500}#mine button{width:100%;margin-top:20px}
+.bit{position:fixed;left:0;top:0;width:22px;height:22px;pointer-events:none;z-index:9;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#todo li{cursor:pointer;-webkit-tap-highlight-color:transparent}#todo li img{transition:transform .4s cubic-bezier(.3,1.7,.5,1)}#todo li h3{transition:color .25s}
+#todo li.on img{transform:scale(1.28) rotate(-6deg)}#todo li.on h3{color:#c9372a}
+#toast{-webkit-tap-highlight-color:transparent}
 #res:empty{display:none}#send:disabled{opacity:.6}
 dialog{border:0;border-radius:15px;padding:26px 24px;width:min(100% - 32px,440px);max-height:84dvh;color:var(--ink);background:#fff}dialog::backdrop{background:#25221e80}
 #ad form{border:0;padding:0;margin-top:16px}#ad ul{list-style:none;margin:16px 0 0;padding:0}#ad li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}#ad li div{overflow-wrap:anywhere}#ad li span:last-child{flex:none;color:var(--muted)}
@@ -128,14 +132,26 @@ const API='https://script.google.com/macros/s/AKfycby8er1LWxKQE9GJXb46HSA6Z0I5uL
 const live=API.startsWith('https://');
 const call=async(fn,x)=>{const r=await(await fetch(API,{method:'POST',body:JSON.stringify({fn,x})})).json();if(fn==='reply'&&!r.ok)throw r;return r};
 
+// 펜으로 그린 듯한 조각이 튀는 효과. 동작 줄이기를 켠 사람에게는 안 보인다.
+const bits=['M11 18C2 12 4 4 11 8C18 4 20 12 11 18Z','M11 5A6 6 0 1 0 12 5','M3 13C6 7 9 17 12 11S17 8 19 11','M11 4V18M4 11H18','M5 16L17 6'],hues=['#e34432','#f0b73d','#78a271','#6b9fa0','#f08f7e'];
+const pop=(x,y,k=14,far=130)=>{if(calm.matches)return;for(let i=0;i<k;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),q=document.createElementNS(s.namespaceURI,'path');s.setAttribute('viewBox','0 0 22 22');s.setAttribute('class','bit');s.setAttribute('aria-hidden','true');q.setAttribute('d',bits[i%5]);q.setAttribute('stroke',hues[(i*2+(i/5|0))%5]);s.append(q);document.body.append(s);
+const a=-Math.PI*(.08+.84*(i+Math.random()*.7)/k),d=far*(.55+Math.random()*.6),X=x-11,Y=y-11,dx=Math.cos(a)*d,dy=Math.sin(a)*d,t=Math.random()*200-100;
+s.animate([{transform:`translate(${X}px,${Y}px) scale(.2)`,opacity:1},{transform:`translate(${X+dx}px,${Y+dy}px) rotate(${t}deg) scale(1.1)`,opacity:1,offset:.45,easing:'cubic-bezier(.4,0,.8,.6)'},{transform:`translate(${X+dx*1.25}px,${Y+dy+far*.75}px) rotate(${t*2}deg) scale(.9)`,opacity:0}],{duration:1150+Math.random()*350,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove()}};
+const buzz=v=>{try{navigator.vibrate?.(v)}catch{}};
 let n=0;const says=['Cheers!','한 잔 더, Cheers!','나머지는 1월 23일에 함께해요'];
-$('toast').onclick=()=>{$('note').textContent=says[Math.min(n++,2)];if(calm.matches)return;const o={duration:620,easing:'cubic-bezier(.5,0,.3,1)'};
+const clink=()=>{if(calm.matches)return;const b=$('toast').getBoundingClientRect();setTimeout(()=>{buzz(18);pop(b.left+b.width*.515,b.top+b.height*.36,14,Math.min(150,b.width*.36))},400);const o={duration:620,easing:'cubic-bezier(.5,0,.3,1)'};
 $('ga').animate([{transform:'none'},{transform:'translate(-5%,-1%) rotate(-5deg)',offset:.45},{transform:'translate(1.4%,0) rotate(1deg)',offset:.75},{transform:'none'}],o);
 $('gb').animate([{transform:'none'},{transform:'translate(5%,-1%) rotate(5deg)',offset:.45},{transform:'translate(-1.4%,0) rotate(-1deg)',offset:.75},{transform:'none'}],o)};
+$('toast').onclick=()=>{$('note').textContent=says[Math.min(n++,2)];clink()};
+setTimeout(()=>scrollY<200&&!n&&clink(),900);
 
 const plan=[['5:00','drink','입장, Welcome Drink'],['5:30','envelope','청첩장 전달과 건배'],['6:00','dinner','Dinner'],['7:00','mic','레크리에이션 & 각종 이벤트'],['8:20','gift','Lucky Draw'],['9:00','camera','단체사진'],['9:30','candle','Last Drink, 배웅']];
 $('todo').innerHTML=plan.map(p=>`<li><span><time>오후 ${p[0]}</time><h3>${p[2]}</h3></span><img src="${p[1]}.svg" alt="" width="52" height="52"></li>`).join('');
 
+const rows=[...$('todo').children];let wait=0;
+const focus=()=>{wait=0;const m=innerHeight*.5;rows.forEach(l=>{const b=l.getBoundingClientRect();l.classList.toggle('on',b.top<=m&&b.bottom>m)})};
+if(!calm.matches){addEventListener('scroll',()=>{wait||=requestAnimationFrame(focus)},{passive:true});focus()}
+rows.forEach(l=>l.onclick=()=>{if(calm.matches)return;const i=l.querySelector('img'),b=i.getBoundingClientRect();buzz(10);i.animate([{transform:'none'},{transform:'translateY(-14px) rotate(-14deg) scale(1.3)'},{transform:'rotate(10deg) scale(1.15)'},{transform:'none'}],{duration:480,easing:'ease-out'});pop(b.left+26,b.top+20,6,62)});
 const el=(t,x)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;return e};
 const f=$('f');let id='';try{id=localStorage.getItem('rsvp-id')||''}catch{}
 if(!id){id='r'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('rsvp-id',id)}catch{}}
@@ -150,7 +166,7 @@ const mine=(d,go)=>{const m=$('mine'),h=el('h3',`${d.name} 님`),b=el('button','
 const k=el('p',!live?'미리보기라 실제로 전송되지는 않았어요':d.go==='참석'?'답장이 전달됐어요. 1월 23일에 만나요!':'답장이 전달됐어요. 알려 주셔서 고마워요.');k.className='mut';
 m.replaceChildren(k,h);if(d.go==='참석')m.append(el('p',d.withs.length?`동반자 ${d.withs.length}명과 함께, 총 ${1+d.withs.length}명 참석`:'1명 참석'),u);else m.append(el('p','불참'));m.append(b);
 b.onclick=()=>{$('nm').value=d.name;f.elements.go.value=d.go;$('withs').replaceChildren();d.withs.forEach(join);m.hidden=true;f.hidden=false;$('res').textContent='';show();$('nm').focus()};
-f.hidden=true;m.hidden=false;if(go)m.focus()};
+f.hidden=true;m.hidden=false;if(go){m.focus();if(d.go==='참석'){m.scrollIntoView({block:'center'});setTimeout(()=>{const b=m.getBoundingClientRect();buzz([18,60,18]);pop(b.left+b.width/2,Math.max(90,b.top+30),24,190)},350)}}};
 try{const d=JSON.parse(localStorage.getItem('rsvp-mine'));if(live&&d?.name&&Array.isArray(d.withs))mine(d)}catch{}
 f.onsubmit=async e=>{e.preventDefault();const name=$('nm').value.trim(),go=f.elements.go.value;if(!name){$('nm').focus();return}
 const d={name,go,withs:go==='참석'?names().map(i=>i.value.trim()).filter(Boolean):[]};
