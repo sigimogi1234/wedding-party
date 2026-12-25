@@ -294,7 +294,7 @@ const k=el('p',!live?'미리보기라 실제로 전송되지는 않았어요':d.
 m.replaceChildren(k,h);if(d.go==='참석')m.append(el('p',d.withs.length?`동행자 ${d.withs.length}명과 함께, 총 ${1+d.withs.length}명 참석`:'1명 참석'),u);else m.append(el('p','불참'));if(d.memo){const q=el('p',`“${d.memo}”`);q.className='mut';q.style.cssText='margin-top:14px;overflow-wrap:anywhere;white-space:pre-line';m.append(q)}m.append(b);
 b.onclick=()=>{$('nm').value=d.name;f.elements.go.value=d.go;$('withs').replaceChildren();d.withs.forEach(x=>join(x));$('memo').value=d.memo||'';m.hidden=true;f.hidden=false;$('res').textContent='';show();$('nm').focus()};
 f.hidden=true;m.hidden=false;if(go){m.focus();if(d.go==='참석'){m.scrollIntoView({block:'center'});setTimeout(()=>{const b=m.getBoundingClientRect();buzz([18,60,18]);pop(b.left+b.width/2,Math.max(90,b.top+30),24,190)},350)}}};
-try{const d=JSON.parse(localStorage.getItem('rsvp-mine'));if(live&&d?.name&&Array.isArray(d.withs))mine(d)}catch{}
+try{const d=JSON.parse(localStorage.getItem('rsvp-mine'));if(live&&d?.name&&Array.isArray(d.withs)){mine(d);call('has',id).then(x=>{if(x.has!==false)return;localStorage.removeItem('rsvp-mine');if(!$('mine').hidden){$('mine').hidden=true;f.hidden=false}}).catch(()=>{})}}catch{}
 f.onsubmit=async e=>{e.preventDefault();const name=$('nm').value.trim(),go=f.elements.go.value;if(!name){$('nm').focus();return}
 const d={name,go,withs:go==='참석'?names().map(i=>i.value.trim()).filter(Boolean):[],memo:$('memo').value.trim()};
 if(!live){mine(d,1);return}
