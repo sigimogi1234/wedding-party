@@ -158,12 +158,12 @@ input[type=text]{width:100%;margin-top:7px;font:500 17px/1.4 Figtree,'Pretendard
 <section class="band" id="rsvp"><div class="in">
 <div><h2 class="en">Will you<br>join us?</h2>
 <p class="lead">1월 23일 웨딩 파티의 자리와 식사를 준비할 수 있도록 12월 31일 목요일까지 알려 주세요.</p></div>
-<div id="side"><div id="seats" hidden><p id="cnt" role="status"></p><div id="cups" aria-hidden="true"></div><p class="mut" style="font-size:14.5px;margin-top:8px">준하, 진아 자리 포함</p></div>
+<div id="side"><div id="seats" hidden><p id="cnt" role="status"></p><div id="cups" aria-hidden="true"></div></div>
 <form id="f">
 <label for="nm">참석자 성함<input type="text" id="nm" name="nm" autocomplete="name" maxlength="30" required></label>
 <fieldset><legend>1월 23일 파티 참석 여부</legend><div id="ans">
 <label><input type="radio" name="go" value="참석" id="g1" required>참석</label><label><input type="radio" name="go" value="불참" id="g3">불참</label></div></fieldset>
-<fieldset id="more" hidden><legend>동행자 성함 <span class="opt">(선택)</span></legend><div id="withs"></div><button id="add" type="button">+ 동행자 추가</button></fieldset>
+<fieldset id="more"><legend>동행자 성함 <span class="opt">(선택)</span></legend><div id="withs"></div><button id="add" type="button">+ 동행자 추가</button></fieldset>
 <label for="memo">기타 전달할 말 <span class="opt">(선택)</span><textarea id="memo" name="memo" rows="2" maxlength="200"></textarea></label>
 <button class="cta" type="submit" id="send">답장 보내기</button>
 <p id="res" class="mut" role="status"></p>
@@ -275,7 +275,7 @@ $('luck').onclick=luck;onSee($('pouch'),t=>setTimeout(luck,t));
 const f=$('f');let id='';try{id=localStorage.getItem('rsvp-id')||''}catch{}
 if(!id){id='r'+[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('rsvp-id',id)}catch{}}
 const names=()=>[...$('withs').querySelectorAll('input')];
-const show=()=>{const y=f.elements.go.value==='참석';$('more').hidden=!y;$('more').disabled=!y;$('add').hidden=names().length>9;if(y&&!names().length)join('',true)};
+const show=()=>{const y=f.elements.go.value!=='불참';$('more').hidden=!y;$('more').disabled=!y;$('add').hidden=names().length>9;if(y&&!names().length)join('',true)};
 const join=(v,quiet)=>{const d=document.createElement('div'),i=document.createElement('input'),x=document.createElement('button');i.type='text';i.maxLength=30;i.placeholder='동행자 성함';i.setAttribute('aria-label','동행자 성함');i.autocomplete='off';
 x.type='button';x.textContent='×';x.setAttribute('aria-label','이 동행자 빼기');x.onclick=()=>{d.remove();show();$('res').textContent='';$('add').focus()};i.value=v||'';d.append(i,x);$('withs').append(d);show();if(!v&&!quiet)i.focus()};
 f.oninput=()=>{show();$('res').textContent=''};$('add').onclick=()=>join();show();
