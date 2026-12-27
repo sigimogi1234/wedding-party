@@ -165,7 +165,7 @@ input[type=text]{width:100%;margin-top:7px;font:500 17px/1.4 Figtree,'Pretendard
 <fieldset><legend>1월 23일 파티 참석 여부</legend><div id="ans">
 <label><input type="radio" name="go" value="참석" id="g1" required>참석</label><label><input type="radio" name="go" value="불참" id="g3">불참</label></div></fieldset>
 <fieldset id="more"><legend>동행자 성함 <span class="opt">(선택)</span></legend><div id="withs"></div><button id="add" type="button">+ 동행자 추가</button></fieldset>
-<label for="memo">축하 한마디 <span class="opt">(선택, 아래에 성함과 함께 보여요)</span><textarea id="memo" name="memo" rows="2" maxlength="200"></textarea></label>
+<label for="memo">축하 한마디 <span class="opt">(선택, 아래에 이름 없이 보여요)</span><textarea id="memo" name="memo" rows="2" maxlength="200"></textarea></label>
 <button class="cta" type="submit" id="send">답장 보내기</button>
 <p id="res" class="mut" role="status"></p>
 </form>
@@ -175,9 +175,8 @@ input[type=text]{width:100%;margin-top:7px;font:500 17px/1.4 Figtree,'Pretendard
 <style>
 #notes{background:var(--peach);padding-top:0}
 #wall{list-style:none;margin:26px 0 0;padding:0;columns:300px;column-gap:14px}
-#wall li{break-inside:avoid;background:#fff;border:1px solid #f0e2d8;border-radius:15px;padding:18px 20px 16px;margin-bottom:14px}
-#wall p{font:27px/1.25 'Nanum Pen Script',cursive;overflow-wrap:anywhere;white-space:pre-line}
-#wall span{display:block;margin-top:10px;font-weight:600;font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+#wall li{break-inside:avoid;background:#fff;border:1px solid #f0e2d8;border-radius:15px;padding:16px 20px;margin-bottom:12px}
+#wall p{font-size:17px;line-height:1.6;overflow-wrap:anywhere;white-space:pre-line}
 #ad .tag{display:inline-block;margin:0 8px 0 0;padding:2px 8px;border-radius:6px;background:var(--idle);color:var(--muted);font-size:13px;font-weight:600}
 #ad .who{margin-top:8px}#ad .who span:last-child{color:var(--ink)}#ad .say{margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff1ea}#ad .say .tag{display:table;margin-bottom:5px;background:#ffd9c9;color:#a32c1f}#ad .say p{white-space:pre-line}
 #ad li{padding:16px 0}#ad li strong{font-size:18px}#ad li>div{flex:1;min-width:0}
@@ -317,8 +316,8 @@ catch(x){$('res').textContent=x?.full?(x.left?`지금 ${x.left}자리 남아서 
 seats();notes();
 $('send').disabled=false};
 
-// 축하 한마디: 성함과 글만 받아서 새 글부터 보여 준다.
-const wall=a=>{$('wall').replaceChildren(...a.map(x=>{const l=el('li');l.append(el('p',x.memo),el('span',x.name));return l}));$('notes').hidden=!a.length};
+// 축하 한마디: 글만 받아서 새 글부터 보여 준다.
+const wall=a=>{$('wall').replaceChildren(...a.map(x=>{const l=el('li');l.append(el('p',x.memo));return l}));$('notes').hidden=!a.length};
 const notes=async()=>{if(!live)return;try{const r=await call('memos');if(Array.isArray(r.memos))wall(r.memos)}catch{}};notes();
 
 // 남은 자리: 답장 칸이 보이는 동안 15초마다 새로 센다. 이름은 받지 않고 숫자만 받는다.
